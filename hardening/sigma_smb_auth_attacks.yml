@@ -1,0 +1,37 @@
+title: SMB Password Spraying and Brute-Force Detection (Event ID 4625)
+id: 7c9b31f0-6e82-4a2b-9d81-4625c0de2026
+status: stable
+description: >
+  Windows SMB (Logon Type 3) üzerinden gerçekleşen Password Spraying (çoklu hesaba düşük frekanslı deneme),
+  Brute-Force ve NTLMv1/Null-Session istismar girişimlerini tespit eden örnek SIEM (Sigma) kural seti.
+author: SMB Password Policy Audit Project
+date: 2026/12/10
+references:
+  - https://attack.mitre.org/techniques/T1110/003/
+  - https://attack.mitre.org/techniques/T1110/001/
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_smb_fail:
+    EventID: 4625
+    LogonType: 3
+  selection_status:
+    SubStatus:
+      - '0xC000006A' # STATUS_WRONG_PASSWORD
+      - '0xC0000064' # STATUS_NO_SUCH_USER (Enumeration)
+      - '0xC0000234' # STATUS_ACCOUNT_LOCKED_OUT
+      - '0xC0000072' # STATUS_ACCOUNT_DISABLED
+  condition: selection_smb_fail and selection_status
+  # SIEM Korelasyon Eşiği:
+  # 1) Password Spraying : count(distinct TargetUserName) by IpAddress >= 6 within 30m
+  # 2) Brute-Force       : count() by IpAddress, TargetUserName >= 5 within 10m
+  # 3) Compromise Alert  : EventID 4625 followed by EventID 4624 from same IpAddress within 30m
+falsepositives:
+  - Parolasını yakın zamanda değiştirmiş kullanıcının eşlenmemiş mobil/ağ sürücüsü önbelleği
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+  - attack.t1110.003
+  - attack.t1087.002

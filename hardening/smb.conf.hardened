@@ -1,0 +1,47 @@
+# ==============================================================================
+# Kurumsal Sertleştirilmiş Linux Samba (SMB) Yapılandırma Şablonu (smb.conf)
+# Referans: CIS Benchmark & NIST SP 800-63B Hesap/Protokol Güvenliği Önerileri
+# ==============================================================================
+
+[global]
+   workgroup = KURUMSAL
+   server string = Hardened File Server
+   security = user
+
+   # 1. Protokol Sertleştirme: SMBv1 ve SMBv2 eski lehçelerini kapat, minimum SMB 3.1.1 zorla
+   server min protocol = SMB3_11
+   client min protocol = SMB3_11
+
+   # 2. MitM ve NTLM Relay Koruması: Zorunlu SMB İmzalama ve Şifreleme
+   server signing = mandatory
+   client signing = mandatory
+   smb encrypt = required
+
+   # 3. Eski NTLMv1 ve LanMan özetlerini tamamen kapat (Kerberos tercih edilir)
+   lanman auth = no
+   ntlm auth = disabled
+   raw NTLMv2 auth = no
+
+   # 4. Anonim IPC$ Null-Session ve Misafir (Guest) erişimini engelle
+   restrict anonymous = 2
+   map to guest = Never
+   usershare allow guests = no
+
+   # 5. Ağ Yüzeyi Kısıtlaması: Yalnızca yetkili kurumsal VLAN arayüzlerini dinle
+   interfaces = lo eth0
+   bind interfaces only = yes
+   hosts allow = 192.168.10.0/24 127.0.0.1
+   hosts deny = 0.0.0.0/0
+
+   # 6. Başarısız Giriş Denetimi (Fail2Ban & SIEM Entegrasyonu için detaylı loglama)
+   log file = /var/log/samba/log.%m
+   max log size = 5000
+   log level = 1 auth_audit:3
+
+[Finans]
+   path = /srv/smb/finans
+   read only = no
+   valid users = @finans_grubu
+   create mask = 0660
+   directory mask = 0770
+   access based share enum = yes
