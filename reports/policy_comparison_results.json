@@ -1,0 +1,80 @@
+{
+  "benchmark_metadata": {
+    "version": "2.0",
+    "description": "SMB ve Active Directory parola/hesap güvenliği karşılaştırmalı politika profilleri",
+    "crack_benchmark_assumptions": {
+      "hardware_reference": "Tekil Modern GPU (RTX 4090 eşdeğeri çevrimdışı kırma hızı)",
+      "ntlm_hashes_per_sec": 120000000000,
+      "net_ntlmv2_hashes_per_sec": 2500000,
+      "online_smb_guesses_per_sec": 15
+    }
+  },
+  "profiles_evaluated": [
+    {
+      "profile_id": "legacy_permissive",
+      "profile_name": "Gevşek / Eski Kurumsal Politika (Legacy)",
+      "standard_ref": "Geleneksel 2010 Öncesi Dosya Sunucusu Ayarları",
+      "min_length_rule": "6 (Admin/Servis: 8)",
+      "lockout_rule": "Yok (Devre Dışı)",
+      "total_accounts": 120,
+      "accepted_accounts": 103,
+      "rejected_accounts": 17,
+      "truly_weak_accounts_total": 65,
+      "weak_accounts_blocked": 17,
+      "weak_password_catch_rate_pct": 26.2,
+      "escaped_weak_accounts_count": 48,
+      "escaped_weak_examples": [
+        "smb_admin",
+        "domain_ops_adm",
+        "backup_admin",
+        "svc_erp",
+        "svc_sftp_bridge",
+        "smb_test",
+        "stajyer_ortak",
+        "mert.kaya"
+      ],
+      "avg_entropy_of_accepted_bits": 75.91
+    },
+    {
+      "profile_id": "classic_ad_default",
+      "profile_name": "Varsayılan Windows AD Karmaşıklık Politikası",
+      "standard_ref": "Microsoft Windows Server Varsayılan Domain GPO",
+      "min_length_rule": "8 (Admin/Servis: 10)",
+      "lockout_rule": "10 deneme / 30 dk",
+      "total_accounts": 120,
+      "accepted_accounts": 65,
+      "rejected_accounts": 55,
+      "truly_weak_accounts_total": 65,
+      "weak_accounts_blocked": 51,
+      "weak_password_catch_rate_pct": 78.5,
+      "escaped_weak_accounts_count": 14,
+      "escaped_weak_examples": [
+        "domain_ops_adm",
+        "burak.koc",
+        "selma.acar",
+        "okan.yavuz",
+        "mustafa.sahin",
+        "ece.yalcin",
+        "sinan.erdem",
+        "dilara.keskin"
+      ],
+      "avg_entropy_of_accepted_bits": 103.86
+    },
+    {
+      "profile_id": "nist_cis_hardened",
+      "profile_name": "Sertleştirilmiş SMB Politikası (NIST SP 800-63B & CIS)",
+      "standard_ref": "NIST SP 800-63B + CIS Microsoft Windows Server Benchmark L2",
+      "min_length_rule": "12 (Admin/Servis: 15)",
+      "lockout_rule": "5 deneme / 15 dk",
+      "total_accounts": 120,
+      "accepted_accounts": 50,
+      "rejected_accounts": 70,
+      "truly_weak_accounts_total": 65,
+      "weak_accounts_blocked": 65,
+      "weak_password_catch_rate_pct": 100.0,
+      "escaped_weak_accounts_count": 0,
+      "escaped_weak_examples": [],
+      "avg_entropy_of_accepted_bits": 128.42
+    }
+  ]
+}
