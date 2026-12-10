@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "description": "SMB ve Active Directory parola/hesap güvenliği karşılaştırmalı politika profilleri",
+    "crack_benchmark_assumptions": {
+      "hardware_reference": "Tekil Modern GPU (RTX 4090 eşdeğeri çevrimdışı kırma hızı)",
+      "ntlm_hashes_per_sec": 120000000000,
+      "net_ntlmv2_hashes_per_sec": 2500000,
+      "online_smb_guesses_per_sec": 15
+    }
+  },
+  "profiles": {
+    "legacy_permissive": {
+      "id": "legacy_permissive",
+      "name": "Gevşek / Eski Kurumsal Politika (Legacy)",
+      "standard_ref": "Geleneksel 2010 Öncesi Dosya Sunucusu Ayarları",
+      "min_length_standard": 6,
+      "min_length_privileged": 8,
+      "min_char_classes": 1,
+      "enforce_blacklist": false,
+      "block_username_or_dept": false,
+      "block_keyboard_patterns": false,
+      "max_password_age_days": 365,
+      "forbid_never_expires": false,
+      "forbid_guest_account": false,
+      "forbid_password_reuse": false,
+      "min_entropy_bits": 0,
+      "lockout_threshold": 0,
+      "lockout_window_minutes": 0,
+      "lockout_duration_minutes": 0,
+      "ip_rate_limit_threshold": 0,
+      "disable_smbv1_ntlmv1": false,
+      "block_anonymous_ipc": false
+    },
+    "classic_ad_default": {
+      "id": "classic_ad_default",
+      "name": "Varsayılan Windows AD Karmaşıklık Politikası",
+      "standard_ref": "Microsoft Windows Server Varsayılan Domain GPO",
+      "min_length_standard": 8,
+      "min_length_privileged": 10,
+      "min_char_classes": 3,
+      "enforce_blacklist": false,
+      "block_username_or_dept": true,
+      "block_keyboard_patterns": false,
+      "max_password_age_days": 180,
+      "forbid_never_expires": false,
+      "forbid_guest_account": true,
+      "forbid_password_reuse": false,
+      "min_entropy_bits": 0,
+      "lockout_threshold": 10,
+      "lockout_window_minutes": 30,
+      "lockout_duration_minutes": 15,
+      "ip_rate_limit_threshold": 0,
+      "disable_smbv1_ntlmv1": true,
+      "block_anonymous_ipc": false
+    },
+    "nist_cis_hardened": {
+      "id": "nist_cis_hardened",
+      "name": "Sertleştirilmiş SMB Politikası (NIST SP 800-63B & CIS)",
+      "standard_ref": "NIST SP 800-63B + CIS Microsoft Windows Server Benchmark L2",
+      "min_length_standard": 12,
+      "min_length_privileged": 15,
+      "min_char_classes": 3,
+      "enforce_blacklist": true,
+      "block_username_or_dept": true,
+      "block_keyboard_patterns": true,
+      "max_password_age_days": 180,
+      "forbid_never_expires": true,
+      "forbid_guest_account": true,
+      "forbid_password_reuse": true,
+      "min_entropy_bits": 60,
+      "lockout_threshold": 5,
+      "lockout_window_minutes": 15,
+      "lockout_duration_minutes": 30,
+      "ip_rate_limit_threshold": 8,
+      "disable_smbv1_ntlmv1": true,
+      "block_anonymous_ipc": true
+    }
+  }
+}
