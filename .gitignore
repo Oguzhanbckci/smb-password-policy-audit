@@ -1,0 +1,13 @@
+# Python önbellek dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sanal ortam
+.venv/
+venv/
+
+# Ortam değişkenleri ve sistem dosyaları
+.env
+.DS_Store
+Thumbs.db
