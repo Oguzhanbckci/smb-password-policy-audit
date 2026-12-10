@@ -1,324 +1,992 @@
 {
   "summary": {
-    "total_failed_events": 99,
-    "unique_source_ips": 23,
-    "unique_targeted_accounts": 41,
+    "total_security_events": 337,
+    "total_failed_events_4625": 332,
+    "total_lockout_events_4740": 1,
+    "total_post_attack_compromises_4624": 4,
+    "unique_source_ips": 51,
+    "unique_targeted_accounts": 122,
     "time_range": {
-      "start": "2026-12-09T09:02:51",
-      "end": "2026-12-10T03:17:06"
+      "start": "2026-12-09T08:02:24",
+      "end": "2026-12-10T03:16:13"
     },
     "ntstatus_distribution": {
-      "0xC000006A (STATUS_WRONG_PASSWORD)": 75,
-      "0xC0000064 (STATUS_NO_SUCH_USER)": 15,
-      "0xC0000234 (STATUS_ACCOUNT_LOCKED_OUT)": 7,
-      "0xC0000072 (STATUS_ACCOUNT_DISABLED)": 2
+      "0xC000006A (STATUS_WRONG_PASSWORD)": 259,
+      "0xC0000022 (STATUS_ACCESS_DENIED_NULL_SESSION)": 6,
+      "0xC0000064 (STATUS_NO_SUCH_USER)": 26,
+      "0xC0000234 (STATUS_ACCOUNT_LOCKED_OUT)": 15,
+      "0xC0000072 (STATUS_ACCOUNT_DISABLED)": 20,
+      "0xC0000071 (STATUS_PASSWORD_EXPIRED)": 3,
+      "0xC0000193 (STATUS_ACCOUNT_EXPIRED)": 3
     },
     "hourly_distribution": {
       "00:00": 0,
       "01:00": 0,
       "02:00": 0,
-      "03:00": 10,
+      "03:00": 24,
       "04:00": 0,
       "05:00": 0,
       "06:00": 0,
       "07:00": 0,
-      "08:00": 0,
-      "09:00": 3,
-      "10:00": 3,
-      "11:00": 18,
-      "12:00": 2,
-      "13:00": 3,
-      "14:00": 36,
-      "15:00": 2,
-      "16:00": 21,
-      "17:00": 1,
-      "18:00": 0,
+      "08:00": 9,
+      "09:00": 7,
+      "10:00": 7,
+      "11:00": 42,
+      "12:00": 7,
+      "13:00": 11,
+      "14:00": 100,
+      "15:00": 9,
+      "16:00": 53,
+      "17:00": 11,
+      "18:00": 2,
       "19:00": 0,
       "20:00": 0,
-      "21:00": 0,
+      "21:00": 32,
       "22:00": 0,
-      "23:00": 0
+      "23:00": 18
     },
     "top_source_ips": [
       [
         "192.168.10.145",
-        32
+        93
       ],
       [
         "10.0.50.23",
-        18
+        48
       ],
       [
         "192.168.10.201",
-        15
+        32
       ],
       [
         "192.168.10.199",
-        10
+        24
       ],
       [
-        "192.168.10.27",
-        4
+        "10.0.50.99",
+        18
       ],
       [
-        "192.168.10.57",
-        2
+        "192.168.10.26",
+        7
+      ],
+      [
+        "192.168.10.45",
+        5
+      ],
+      [
+        "192.168.10.16",
+        5
       ]
     ],
     "top_targeted_accounts": [
       [
         "Administrator",
-        32
+        65
       ],
       [
-        "svc_backup",
+        "backup_admin",
+        29
+      ],
+      [
+        "svc_old_fax",
         7
       ],
       [
-        "emre.ozturk",
+        "DefaultAccount",
+        7
+      ],
+      [
+        "ANONYMOUS LOGON",
+        6
+      ],
+      [
+        "ahmet.yilmaz",
         5
       ],
       [
-        "zeynep.arslan",
-        4
+        "deniz.kurt",
+        5
       ],
       [
-        "ece.yalcin",
-        3
-      ],
-      [
-        "mustafa.sahin",
-        3
+        "danisman.ext",
+        5
       ]
     ]
   },
   "detections": {
     "brute_force": [
       {
-        "attack_type": "Brute-Force",
+        "attack_type": "Brute-Force (Yoğun Parola Tahmini)",
+        "mitre_technique": "T1110.001 - Brute Force: Password Guessing",
         "severity": "KRİTİK",
         "source_ip": "192.168.10.145",
         "source_workstation": "UNKNOWN-HOST",
         "target_username": "Administrator",
         "target_share": "\\\\FILESRV01\\ADMIN$",
-        "total_attempts": 32,
-        "peak_attempts_in_window": 32,
+        "total_attempts": 65,
+        "peak_attempts_in_window": 65,
         "window_minutes": 10,
-        "lockout_events_observed": 7,
-        "first_seen": "2026-12-09T14:10:01",
-        "last_seen": "2026-12-09T14:12:35"
+        "lockout_4625_hits": 15,
+        "event_4740_lockouts": 1,
+        "first_seen": "2026-12-09T14:10:00",
+        "last_seen": "2026-12-09T14:13:12"
       },
       {
-        "attack_type": "Brute-Force",
+        "attack_type": "Brute-Force (Yoğun Parola Tahmini)",
+        "mitre_technique": "T1110.001 - Brute Force: Password Guessing",
         "severity": "KRİTİK",
-        "source_ip": "192.168.10.199",
-        "source_workstation": "LEGACY-SRV",
-        "target_username": "svc_backup",
+        "source_ip": "192.168.10.145",
+        "source_workstation": "UNKNOWN-HOST",
+        "target_username": "backup_admin",
         "target_share": "\\\\FILESRV01\\Yedekler",
-        "total_attempts": 6,
-        "peak_attempts_in_window": 6,
+        "total_attempts": 28,
+        "peak_attempts_in_window": 28,
         "window_minutes": 10,
-        "lockout_events_observed": 0,
-        "first_seen": "2026-12-10T03:15:00",
-        "last_seen": "2026-12-10T03:16:10"
+        "lockout_4625_hits": 0,
+        "event_4740_lockouts": 0,
+        "first_seen": "2026-12-09T14:18:00",
+        "last_seen": "2026-12-09T14:19:48"
       }
     ],
     "password_spraying": [
       {
-        "attack_type": "Password Spraying",
+        "attack_type": "Tek Kaynaklı Password Spraying",
+        "mitre_technique": "T1110.003 - Brute Force: Password Spraying",
         "severity": "KRİTİK",
         "source_ip": "10.0.50.23",
         "source_workstation": "KALI-VPN-GW",
-        "unique_accounts_targeted": 18,
-        "total_attempts": 18,
+        "unique_accounts_targeted": 48,
+        "total_attempts": 48,
         "avg_attempts_per_account": 1.0,
         "window_minutes": 30,
         "sample_targets": [
           "ahmet.yilmaz",
           "ayse.kaya",
+          "backup_admin",
+          "baris.tuna",
           "bt_yonetici",
           "burak.koc",
-          "can.aksoy",
-          "deniz.kurt",
-          "elif.aydin",
-          "emre.ozturk"
+          "buse.akin",
+          "cagri.bulut"
         ],
-        "first_seen": "2026-12-09T16:45:04",
-        "last_seen": "2026-12-09T16:55:00"
+        "first_seen": "2026-12-09T16:35:02",
+        "last_seen": "2026-12-09T16:49:09"
+      }
+    ],
+    "distributed_spraying": [
+      {
+        "attack_type": "Dağıtık (Koordineli Çoklu-IP) Password Spraying",
+        "mitre_technique": "T1110.003 - Distributed Password Spraying",
+        "severity": "KRİTİK",
+        "source_subnet": "172.16.80.0/24",
+        "participating_ips": [
+          "172.16.80.11",
+          "172.16.80.12",
+          "172.16.80.13",
+          "172.16.80.14",
+          "172.16.80.15",
+          "172.16.80.16",
+          "172.16.80.17",
+          "172.16.80.18"
+        ],
+        "unique_accounts_targeted": 32,
+        "total_attempts": 32,
+        "sample_targets": [
+          "ahmet.yilmaz",
+          "ayse.kaya",
+          "baris.tuna",
+          "burak.koc",
+          "buse.akin",
+          "cagri.bulut",
+          "can.aksoy",
+          "deniz.kurt"
+        ],
+        "first_seen": "2026-12-09T21:10:00",
+        "last_seen": "2026-12-09T21:21:22"
+      }
+    ],
+    "post_attack_compromises": [
+      {
+        "attack_type": "Saldırı Sonrası Başarılı SMB Oturumu (Hesap Ele Geçirme)",
+        "mitre_technique": "T1078 - Valid Accounts (via T1110.003 Spraying)",
+        "severity": "KRİTİK",
+        "timestamp": "2026-12-09T16:51:02",
+        "source_ip": "10.0.50.23",
+        "source_workstation": "KALI-VPN-GW",
+        "compromised_username": "smb_admin",
+        "account_type": "admin",
+        "accessed_share": "\\\\FILESRV01\\C$",
+        "prior_failed_attempts_from_ip": 48,
+        "account_risk_score": 100,
+        "passes_classic_ad": true
+      },
+      {
+        "attack_type": "Saldırı Sonrası Başarılı SMB Oturumu (Hesap Ele Geçirme)",
+        "mitre_technique": "T1078 - Valid Accounts (via T1110.003 Spraying)",
+        "severity": "KRİTİK",
+        "timestamp": "2026-12-09T16:57:58",
+        "source_ip": "10.0.50.23",
+        "source_workstation": "KALI-VPN-GW",
+        "compromised_username": "burak.koc",
+        "account_type": "standard",
+        "accessed_share": "\\\\FILESRV01\\Satis",
+        "prior_failed_attempts_from_ip": 48,
+        "account_risk_score": 100,
+        "passes_classic_ad": true
+      },
+      {
+        "attack_type": "Saldırı Sonrası Başarılı SMB Oturumu (Hesap Ele Geçirme)",
+        "mitre_technique": "T1078 - Valid Accounts (via T1110.003 Spraying)",
+        "severity": "KRİTİK",
+        "timestamp": "2026-12-09T16:58:16",
+        "source_ip": "10.0.50.23",
+        "source_workstation": "KALI-VPN-GW",
+        "compromised_username": "selma.acar",
+        "account_type": "standard",
+        "accessed_share": "\\\\FILESRV01\\Pazarlama",
+        "prior_failed_attempts_from_ip": 48,
+        "account_risk_score": 100,
+        "passes_classic_ad": true
+      },
+      {
+        "attack_type": "Saldırı Sonrası Başarılı SMB Oturumu (Hesap Ele Geçirme)",
+        "mitre_technique": "T1078 - Valid Accounts (via T1110.003 Spraying)",
+        "severity": "KRİTİK",
+        "timestamp": "2026-12-09T16:58:35",
+        "source_ip": "10.0.50.23",
+        "source_workstation": "KALI-VPN-GW",
+        "compromised_username": "okan.yavuz",
+        "account_type": "standard",
+        "accessed_share": "\\\\FILESRV01\\Lojistik",
+        "prior_failed_attempts_from_ip": 48,
+        "account_risk_score": 100,
+        "passes_classic_ad": true
       }
     ],
     "user_enumeration": [
       {
-        "attack_type": "Kullanıcı Adı Keşfi (Enumeration)",
+        "attack_type": "SMB IPC$ Null-Session & Kullanıcı Adı Keşfi (Enumeration)",
+        "mitre_technique": "T1087.002 - Account Discovery & T1021.002 - SMB Admin Shares",
         "severity": "YÜKSEK",
         "source_ip": "192.168.10.201",
         "source_workstation": "LAPTOP-MISAFIR",
-        "invalid_usernames_tried": 15,
-        "total_attempts": 15,
+        "null_session_attempts": 6,
+        "invalid_usernames_tried": 26,
+        "total_attempts": 32,
         "target_share": "\\\\FILESRV01\\IPC$",
         "sample_usernames": [
           "admin1",
+          "ansible",
           "backup",
           "ceo",
-          "ftpuser",
-          "helpdesk",
-          "hr_admin",
-          "manager",
-          "oracle"
+          "domainadmin",
+          "fileserver",
+          "finans_mudur",
+          "ftpuser"
         ],
-        "first_seen": "2026-12-09T11:20:00",
-        "last_seen": "2026-12-09T11:21:52"
+        "first_seen": "2026-12-09T11:15:00",
+        "last_seen": "2026-12-09T11:18:00"
+      }
+    ],
+    "disabled_account_probing": [
+      {
+        "attack_type": "Devre Dışı / Süresi Dolmuş Hesap Yoklaması (Credential Stuffing)",
+        "mitre_technique": "T1078.002 - Valid Accounts: Domain Accounts",
+        "severity": "YÜKSEK",
+        "source_ip": "10.0.50.99",
+        "source_workstation": "EXT-VPN-CLIENT",
+        "unique_stale_accounts": 6,
+        "total_attempts": 18,
+        "targeted_accounts": [
+          "DefaultAccount",
+          "danisman.ext",
+          "eskipersonel.ali",
+          "eskipersonel.eda",
+          "svc_old_fax",
+          "uzunizin.cem"
+        ],
+        "first_seen": "2026-12-09T23:40:00",
+        "last_seen": "2026-12-09T23:42:33"
+      },
+      {
+        "attack_type": "Devre Dışı / Süresi Dolmuş Hesap Yoklaması (Credential Stuffing)",
+        "mitre_technique": "T1078.002 - Valid Accounts: Domain Accounts",
+        "severity": "YÜKSEK",
+        "source_ip": "192.168.10.199",
+        "source_workstation": "LEGACY-NAS-RELAY",
+        "unique_stale_accounts": 2,
+        "total_attempts": 8,
+        "targeted_accounts": [
+          "DefaultAccount",
+          "svc_old_fax"
+        ],
+        "first_seen": "2026-12-10T03:12:44",
+        "last_seen": "2026-12-10T03:16:13"
       }
     ],
     "legacy_protocol_usage": {
-      "total_legacy_attempts": 10,
+      "mitre_technique": "T1557.001 / Downgrade & NTLMv1 Relay Risk",
+      "total_legacy_attempts": 24,
       "source_ips": [
         "192.168.10.199"
       ],
       "targeted_accounts": [
-        "guest",
+        "DefaultAccount",
         "onur.kilic",
-        "svc_backup"
+        "svc_backup",
+        "svc_old_fax",
+        "svc_scanner",
+        "svc_sql_dump"
       ],
       "protocols_seen": [
         "SMBv1 / NTLMv1"
       ]
     },
     "off_hours_activity": {
-      "total_off_hours_attempts": 10,
+      "total_off_hours_attempts": 74,
       "source_ips": [
+        "10.0.50.99",
+        "172.16.80.11",
+        "172.16.80.12",
+        "172.16.80.13",
+        "172.16.80.14",
+        "172.16.80.15",
+        "172.16.80.16",
+        "172.16.80.17",
+        "172.16.80.18",
         "192.168.10.199"
       ],
-      "targeted_accounts": [
-        "guest",
-        "onur.kilic",
-        "svc_backup"
-      ]
+      "unique_targeted_accounts": 42
     }
   },
-  "lockout_policy_simulation": {
-    "policy_threshold": 5,
-    "observation_window_minutes": 15,
-    "total_wrong_password_attempts": 75,
-    "attempts_blocked_by_policy": 21,
-    "accounts_that_would_lock": [
-      "Administrator",
-      "svc_backup"
-    ],
-    "spraying_bypass_note": "Password Spraying hesap başına 1-2 deneme yaptığı için tek başına hesap kilitleme politikasına takılmaz; IP tabanlı hız sınırlama ve güçlü parola gerekir."
+  "defense_layer_simulation": {
+    "total_attack_events_analyzed": 247,
+    "baseline_compromised_accounts": 4,
+    "key_finding": "Tek başına Hesap Kilitleme (5 deneme / 15 dk) Brute-Force saldırısını durdururken, hesap başına 1-2 deneme yapan Password Spraying saldırısını %0 oranında engellemekte ve sezonluk parolalı 4 hesabın ele geçirilmesini önleyememektedir. NIST/CIS yasaklı parola filtresi ve IP hız sınırlaması eklendiğinde sızmalar %100 önlenmektedir.",
+    "scenarios": [
+      {
+        "layer_name": "1. Gevşek Politika (Lockout Yok, SMBv1 Açık)",
+        "total_attack_events": 247,
+        "blocked_attack_events": 0,
+        "attack_traffic_blocked_pct": 0.0,
+        "locked_accounts_count": 0,
+        "banned_attacker_ips_count": 0,
+        "successful_compromises_remaining": 4,
+        "compromise_prevention_pct": 0.0
+      },
+      {
+        "layer_name": "2. Klasik AD (Lockout 10/30dk + SMBv1 Kapalı)",
+        "total_attack_events": 247,
+        "blocked_attack_events": 97,
+        "attack_traffic_blocked_pct": 39.3,
+        "locked_accounts_count": 2,
+        "banned_attacker_ips_count": 0,
+        "successful_compromises_remaining": 4,
+        "compromise_prevention_pct": 0.0
+      },
+      {
+        "layer_name": "3. Sıkı Lockout (5/15dk) + Protokol Sertleştirme",
+        "total_attack_events": 247,
+        "blocked_attack_events": 113,
+        "attack_traffic_blocked_pct": 45.7,
+        "locked_accounts_count": 2,
+        "banned_attacker_ips_count": 0,
+        "successful_compromises_remaining": 4,
+        "compromise_prevention_pct": 0.0
+      },
+      {
+        "layer_name": "4. Tam Savunma (NIST Parola + Lockout 5/15 + IP Hız Sınırı)",
+        "total_attack_events": 247,
+        "blocked_attack_events": 199,
+        "attack_traffic_blocked_pct": 80.6,
+        "locked_accounts_count": 1,
+        "banned_attacker_ips_count": 12,
+        "successful_compromises_remaining": 0,
+        "compromise_prevention_pct": 100.0
+      }
+    ]
   },
   "targeted_weak_accounts": [
     {
-      "username": "Administrator",
-      "account_type": "admin",
-      "password_risk_level": "KRİTİK",
-      "password_risk_score": 75,
-      "failed_login_attempts": 32
-    },
-    {
-      "username": "svc_backup",
-      "account_type": "service",
+      "username": "burak.koc",
+      "account_type": "standard",
+      "department": "Satis",
       "password_risk_level": "KRİTİK",
       "password_risk_score": 100,
-      "failed_login_attempts": 7
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": true
     },
     {
-      "username": "emre.ozturk",
+      "username": "okan.yavuz",
       "account_type": "standard",
+      "department": "Lojistik",
       "password_risk_level": "KRİTİK",
       "password_risk_score": 100,
-      "failed_login_attempts": 5
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": true
     },
     {
-      "username": "smb_test",
+      "username": "selma.acar",
       "account_type": "standard",
+      "department": "Pazarlama",
       "password_risk_level": "KRİTİK",
       "password_risk_score": 100,
-      "failed_login_attempts": 2
-    },
-    {
-      "username": "berk.uzun",
-      "account_type": "standard",
-      "password_risk_level": "KRİTİK",
-      "password_risk_score": 83,
-      "failed_login_attempts": 2
-    },
-    {
-      "username": "tugba.kara",
-      "account_type": "standard",
-      "password_risk_level": "KRİTİK",
-      "password_risk_score": 88,
-      "failed_login_attempts": 2
-    },
-    {
-      "username": "fatma.celik",
-      "account_type": "standard",
-      "password_risk_level": "KRİTİK",
-      "password_risk_score": 100,
-      "failed_login_attempts": 2
-    },
-    {
-      "username": "ayse.kaya",
-      "account_type": "standard",
-      "password_risk_level": "YÜKSEK",
-      "password_risk_score": 53,
-      "failed_login_attempts": 2
-    },
-    {
-      "username": "ahmet.yilmaz",
-      "account_type": "standard",
-      "password_risk_level": "KRİTİK",
-      "password_risk_score": 88,
-      "failed_login_attempts": 2
-    },
-    {
-      "username": "onur.kilic",
-      "account_type": "standard",
-      "password_risk_level": "KRİTİK",
-      "password_risk_score": 100,
-      "failed_login_attempts": 2
-    },
-    {
-      "username": "guest",
-      "account_type": "guest",
-      "password_risk_level": "KRİTİK",
-      "password_risk_score": 100,
-      "failed_login_attempts": 2
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": true
     },
     {
       "username": "smb_admin",
       "account_type": "admin",
-      "password_risk_level": "YÜKSEK",
-      "password_risk_score": 60,
-      "failed_login_attempts": 1
-    },
-    {
-      "username": "svc_scanner",
-      "account_type": "service",
+      "department": "BT",
       "password_risk_level": "KRİTİK",
-      "password_risk_score": 93,
-      "failed_login_attempts": 1
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": true
     },
     {
-      "username": "svc_erp",
-      "account_type": "service",
-      "password_risk_level": "YÜKSEK",
-      "password_risk_score": 46,
-      "failed_login_attempts": 1
-    },
-    {
-      "username": "burak.koc",
-      "account_type": "standard",
+      "username": "Administrator",
+      "account_type": "admin",
+      "department": "BT",
       "password_risk_level": "KRİTİK",
-      "password_risk_score": 78,
-      "failed_login_attempts": 1
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 65,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "backup_admin",
+      "account_type": "admin",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 29,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_old_fax",
+      "account_type": "service",
+      "department": "Operasyon",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 7,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "DefaultAccount",
+      "account_type": "guest",
+      "department": "Genel",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 96,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 7,
+      "was_compromised_4624": false
     },
     {
       "username": "deniz.kurt",
       "account_type": "standard",
+      "department": "Operasyon",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 5,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "danisman.ext",
+      "account_type": "standard",
+      "department": "Hukuk",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 5,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_backup",
+      "account_type": "service",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 5,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_scanner",
+      "account_type": "service",
+      "department": "Operasyon",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 5,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_sql_dump",
+      "account_type": "service",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 5,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "ahmet.yilmaz",
+      "account_type": "standard",
+      "department": "Finans",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 85,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 5,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "fatma.celik",
+      "account_type": "standard",
+      "department": "IK",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "hakan.polat",
+      "account_type": "standard",
+      "department": "Operasyon",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "ayse.kaya",
+      "account_type": "standard",
+      "department": "Finans",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "stajyer_ortak",
+      "account_type": "standard",
+      "department": "IK",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "onur.kilic",
+      "account_type": "standard",
+      "department": "Muhasebe",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "dilara.keskin",
+      "account_type": "standard",
+      "department": "Hukuk",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 91,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "tolga.ari",
+      "account_type": "standard",
+      "department": "ArGe",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 91,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "volkan.tas",
+      "account_type": "standard",
+      "department": "Yonetim",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 88,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "buse.akin",
+      "account_type": "standard",
+      "department": "IK",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 73,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "elif.aydin",
+      "account_type": "standard",
+      "department": "Satis",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 57,
+      "ntlm_crack_display": "1.7 saniye",
+      "failed_login_attempts": 4,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "depo_kiosk",
+      "account_type": "standard",
+      "department": "Lojistik",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "uzunizin.cem",
+      "account_type": "standard",
+      "department": "IK",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "mustafa.sahin",
+      "account_type": "standard",
+      "department": "IK",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 89,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "eskipersonel.ali",
+      "account_type": "standard",
+      "department": "Satis",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 89,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "eskipersonel.eda",
+      "account_type": "standard",
+      "department": "Satis",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 89,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "melis.soylu",
+      "account_type": "standard",
+      "department": "Muhasebe",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 88,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "seda.bozkurt",
+      "account_type": "standard",
+      "department": "Hukuk",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 75,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "yasemin.oz",
+      "account_type": "standard",
+      "department": "Yonetim",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 73,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "gizem.aslan",
+      "account_type": "standard",
+      "department": "Muhasebe",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 57,
+      "ntlm_crack_display": "1.7 saniye",
+      "failed_login_attempts": 3,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "tugba.kara",
+      "account_type": "standard",
+      "department": "Yonetim",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "smb_test",
+      "account_type": "standard",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "toplanti_odasi",
+      "account_type": "guest",
+      "department": "Genel",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "ece.yalcin",
+      "account_type": "standard",
+      "department": "Pazarlama",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 91,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "sinan.erdem",
+      "account_type": "standard",
+      "department": "Finans",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 91,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "koray.tekin",
+      "account_type": "standard",
+      "department": "Lojistik",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 91,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "eren.kaplan",
+      "account_type": "standard",
+      "department": "Operasyon",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 83,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "baris.tuna",
+      "account_type": "standard",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 71,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "can.aksoy",
+      "account_type": "standard",
+      "department": "Operasyon",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 57,
+      "ntlm_crack_display": "33.5 saniye",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "cagri.bulut",
+      "account_type": "standard",
+      "department": "Satis",
       "password_risk_level": "YÜKSEK",
       "password_risk_score": 53,
-      "failed_login_attempts": 1
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "mert.kaya",
+      "account_type": "standard",
+      "department": "BT",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 50,
+      "ntlm_crack_display": "4.1 yıl",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "ufuk.cicek",
+      "account_type": "standard",
+      "department": "ArGe",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 50,
+      "ntlm_crack_display": "331 milisaniye",
+      "failed_login_attempts": 2,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "gamze.ipek",
+      "account_type": "standard",
+      "department": "IK",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "esra.kocak",
+      "account_type": "standard",
+      "department": "Satis",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "murat.avci",
+      "account_type": "standard",
+      "department": "Lojistik",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "legacy_dom_adm",
+      "account_type": "admin",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_printer_mfp",
+      "account_type": "service",
+      "department": "Genel",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_hr_portal",
+      "account_type": "service",
+      "department": "IK",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_av_deploy",
+      "account_type": "service",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_sftp_bridge",
+      "account_type": "service",
+      "department": "Lojistik",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "berk.uzun",
+      "account_type": "standard",
+      "department": "BT",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "emre.ozturk",
+      "account_type": "standard",
+      "department": "Satis",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "aylin.sezer",
+      "account_type": "standard",
+      "department": "Pazarlama",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 99,
+      "ntlm_crack_display": "< 1 milisaniye (Anında)",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "domain_ops_adm",
+      "account_type": "admin",
+      "department": "BT",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 55,
+      "ntlm_crack_display": "> 1 milyon yıl",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
+    },
+    {
+      "username": "svc_erp",
+      "account_type": "service",
+      "department": "Finans",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 45,
+      "ntlm_crack_display": "> 1 milyon yıl",
+      "failed_login_attempts": 1,
+      "was_compromised_4624": false
     }
   ]
 }
