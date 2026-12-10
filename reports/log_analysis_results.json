@@ -1,0 +1,324 @@
+{
+  "summary": {
+    "total_failed_events": 99,
+    "unique_source_ips": 23,
+    "unique_targeted_accounts": 41,
+    "time_range": {
+      "start": "2026-12-09T09:02:51",
+      "end": "2026-12-10T03:17:06"
+    },
+    "ntstatus_distribution": {
+      "0xC000006A (STATUS_WRONG_PASSWORD)": 75,
+      "0xC0000064 (STATUS_NO_SUCH_USER)": 15,
+      "0xC0000234 (STATUS_ACCOUNT_LOCKED_OUT)": 7,
+      "0xC0000072 (STATUS_ACCOUNT_DISABLED)": 2
+    },
+    "hourly_distribution": {
+      "00:00": 0,
+      "01:00": 0,
+      "02:00": 0,
+      "03:00": 10,
+      "04:00": 0,
+      "05:00": 0,
+      "06:00": 0,
+      "07:00": 0,
+      "08:00": 0,
+      "09:00": 3,
+      "10:00": 3,
+      "11:00": 18,
+      "12:00": 2,
+      "13:00": 3,
+      "14:00": 36,
+      "15:00": 2,
+      "16:00": 21,
+      "17:00": 1,
+      "18:00": 0,
+      "19:00": 0,
+      "20:00": 0,
+      "21:00": 0,
+      "22:00": 0,
+      "23:00": 0
+    },
+    "top_source_ips": [
+      [
+        "192.168.10.145",
+        32
+      ],
+      [
+        "10.0.50.23",
+        18
+      ],
+      [
+        "192.168.10.201",
+        15
+      ],
+      [
+        "192.168.10.199",
+        10
+      ],
+      [
+        "192.168.10.27",
+        4
+      ],
+      [
+        "192.168.10.57",
+        2
+      ]
+    ],
+    "top_targeted_accounts": [
+      [
+        "Administrator",
+        32
+      ],
+      [
+        "svc_backup",
+        7
+      ],
+      [
+        "emre.ozturk",
+        5
+      ],
+      [
+        "zeynep.arslan",
+        4
+      ],
+      [
+        "ece.yalcin",
+        3
+      ],
+      [
+        "mustafa.sahin",
+        3
+      ]
+    ]
+  },
+  "detections": {
+    "brute_force": [
+      {
+        "attack_type": "Brute-Force",
+        "severity": "KRİTİK",
+        "source_ip": "192.168.10.145",
+        "source_workstation": "UNKNOWN-HOST",
+        "target_username": "Administrator",
+        "target_share": "\\\\FILESRV01\\ADMIN$",
+        "total_attempts": 32,
+        "peak_attempts_in_window": 32,
+        "window_minutes": 10,
+        "lockout_events_observed": 7,
+        "first_seen": "2026-12-09T14:10:01",
+        "last_seen": "2026-12-09T14:12:35"
+      },
+      {
+        "attack_type": "Brute-Force",
+        "severity": "KRİTİK",
+        "source_ip": "192.168.10.199",
+        "source_workstation": "LEGACY-SRV",
+        "target_username": "svc_backup",
+        "target_share": "\\\\FILESRV01\\Yedekler",
+        "total_attempts": 6,
+        "peak_attempts_in_window": 6,
+        "window_minutes": 10,
+        "lockout_events_observed": 0,
+        "first_seen": "2026-12-10T03:15:00",
+        "last_seen": "2026-12-10T03:16:10"
+      }
+    ],
+    "password_spraying": [
+      {
+        "attack_type": "Password Spraying",
+        "severity": "KRİTİK",
+        "source_ip": "10.0.50.23",
+        "source_workstation": "KALI-VPN-GW",
+        "unique_accounts_targeted": 18,
+        "total_attempts": 18,
+        "avg_attempts_per_account": 1.0,
+        "window_minutes": 30,
+        "sample_targets": [
+          "ahmet.yilmaz",
+          "ayse.kaya",
+          "bt_yonetici",
+          "burak.koc",
+          "can.aksoy",
+          "deniz.kurt",
+          "elif.aydin",
+          "emre.ozturk"
+        ],
+        "first_seen": "2026-12-09T16:45:04",
+        "last_seen": "2026-12-09T16:55:00"
+      }
+    ],
+    "user_enumeration": [
+      {
+        "attack_type": "Kullanıcı Adı Keşfi (Enumeration)",
+        "severity": "YÜKSEK",
+        "source_ip": "192.168.10.201",
+        "source_workstation": "LAPTOP-MISAFIR",
+        "invalid_usernames_tried": 15,
+        "total_attempts": 15,
+        "target_share": "\\\\FILESRV01\\IPC$",
+        "sample_usernames": [
+          "admin1",
+          "backup",
+          "ceo",
+          "ftpuser",
+          "helpdesk",
+          "hr_admin",
+          "manager",
+          "oracle"
+        ],
+        "first_seen": "2026-12-09T11:20:00",
+        "last_seen": "2026-12-09T11:21:52"
+      }
+    ],
+    "legacy_protocol_usage": {
+      "total_legacy_attempts": 10,
+      "source_ips": [
+        "192.168.10.199"
+      ],
+      "targeted_accounts": [
+        "guest",
+        "onur.kilic",
+        "svc_backup"
+      ],
+      "protocols_seen": [
+        "SMBv1 / NTLMv1"
+      ]
+    },
+    "off_hours_activity": {
+      "total_off_hours_attempts": 10,
+      "source_ips": [
+        "192.168.10.199"
+      ],
+      "targeted_accounts": [
+        "guest",
+        "onur.kilic",
+        "svc_backup"
+      ]
+    }
+  },
+  "lockout_policy_simulation": {
+    "policy_threshold": 5,
+    "observation_window_minutes": 15,
+    "total_wrong_password_attempts": 75,
+    "attempts_blocked_by_policy": 21,
+    "accounts_that_would_lock": [
+      "Administrator",
+      "svc_backup"
+    ],
+    "spraying_bypass_note": "Password Spraying hesap başına 1-2 deneme yaptığı için tek başına hesap kilitleme politikasına takılmaz; IP tabanlı hız sınırlama ve güçlü parola gerekir."
+  },
+  "targeted_weak_accounts": [
+    {
+      "username": "Administrator",
+      "account_type": "admin",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 75,
+      "failed_login_attempts": 32
+    },
+    {
+      "username": "svc_backup",
+      "account_type": "service",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "failed_login_attempts": 7
+    },
+    {
+      "username": "emre.ozturk",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "failed_login_attempts": 5
+    },
+    {
+      "username": "smb_test",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "berk.uzun",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 83,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "tugba.kara",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 88,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "fatma.celik",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "ayse.kaya",
+      "account_type": "standard",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 53,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "ahmet.yilmaz",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 88,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "onur.kilic",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "guest",
+      "account_type": "guest",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 100,
+      "failed_login_attempts": 2
+    },
+    {
+      "username": "smb_admin",
+      "account_type": "admin",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 60,
+      "failed_login_attempts": 1
+    },
+    {
+      "username": "svc_scanner",
+      "account_type": "service",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 93,
+      "failed_login_attempts": 1
+    },
+    {
+      "username": "svc_erp",
+      "account_type": "service",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 46,
+      "failed_login_attempts": 1
+    },
+    {
+      "username": "burak.koc",
+      "account_type": "standard",
+      "password_risk_level": "KRİTİK",
+      "password_risk_score": 78,
+      "failed_login_attempts": 1
+    },
+    {
+      "username": "deniz.kurt",
+      "account_type": "standard",
+      "password_risk_level": "YÜKSEK",
+      "password_risk_score": 53,
+      "failed_login_attempts": 1
+    }
+  ]
+}
